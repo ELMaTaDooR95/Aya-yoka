@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان آيه 🌙</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700&display=swap');
+
+body, html{
+    margin:0; padding:0; height:100%; font-family:'Cairo', sans-serif; overflow:hidden;
+}
+
+/* صفحة الدخول */
+#loginPage{
+    height:100vh; display:flex; justify-content:center; align-items:center;
+    background: linear-gradient(to bottom,#071c2f,#0d3b66,#071c2f); position:relative;
+}
+.login-box{
+    background:rgba(255,255,255,0.1); padding:40px; border-radius:25px;
+    text-align:center; backdrop-filter:blur(12px); box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+.login-box h1{ color:#4cc9f0; font-size:40px; margin-bottom:15px; font-family:'Amiri', serif; }
+.login-box input{
+    width:260px; padding:14px; border-radius:12px; border:none; margin:15px 0;
+    text-align:center; font-size:18px;
+}
+.login-box button{
+    padding:14px 30px; border:none; border-radius:15px; background:#4cc9f0;
+    color:white; font-size:20px; cursor:pointer; transition:0.3s;
+}
+.login-box button:hover{ background:#3a99c9; transform:scale(1.05); }
+
+/* فوانيس الصفحة الرئيسية */
+.lantern{
+    position:absolute; width:60px; height:100px;
+    background: radial-gradient(circle,#ffd166,#fca311); border-radius:30px;
+    box-shadow:0 0 20px rgba(255,209,102,0.8); animation:floatUp linear infinite;
+}
+.l1{left:10%; bottom:-120px; animation-duration:8s;}
+.l2{left:50%; bottom:-150px; animation-duration:10s;}
+.l3{left:80%; bottom:-130px; animation-duration:9s;}
+@keyframes floatUp{0%{transform:translateY(0);}100%{transform:translateY(-110vh);}}
+
+/* الصفحة الرئيسية */
+#mainContent{
+    display:none; position:absolute; top:0; left:0; width:100%; height:100vh;
+    background:linear-gradient(to bottom,#071c2f,#0d3b66); text-align:center; padding-top:30px;
+    color:white; overflow-y:auto;
+}
+#mainContent h1{ font-size:42px; color:#ffd166; margin-bottom:15px; font-family:'Amiri', serif; }
+#ramadanDay{font-size:34px;color:#ffd166;margin:15px;}
+#dailyDua{font-size:30px;color:#4cc9f0;margin:20px;line-height:1.6;}
+
+#dailyTip{
+    font-size:22px;color:white;margin:20px; padding:14px 28px;border-radius:20px;
+    border:none;background:#ff77ff;cursor:pointer; transition:0.3s;
+    box-shadow:0 5px 15px rgba(255,119,255,0.4);
+}
+#dailyTip:hover{box-shadow:0 10px 20px rgba(255,119,255,0.6);transform:scale(1.05);}
+
+#optionalQuestions{
+    font-size:20px;padding:12px 25px; border-radius:20px;border:2px solid #4cc9f0;
+    background:rgba(0,0,0,0.2);color:#4cc9f0; cursor:pointer;margin:20px;display:inline-block;
+    transition:0.3s;
+}
+#optionalQuestions:hover{background:#4cc9f0;color:white;transform:scale(1.05);}
+
+.messageBox{
+    margin:20px auto; max-width:80%; background:rgba(255,255,255,0.1); padding:15px; border-radius:20px;
+}
+.messageBox textarea{
+    width:100%; height:120px; font-size:20px; padding:12px; border-radius:15px; border:none; resize:none;
+    background:rgba(255,255,255,0.2); color:#ffd166; 
+}
+button.sendMsg{
+    margin-top:10px; padding:14px 28px; font-size:18px; border:none; border-radius:15px;
+    background:#4cc9f0;color:white; cursor:pointer; transition:0.3s;
+}
+button.sendMsg:hover{background:#3a99c9; transform:scale(1.05);}
+
+.heart{
+    position:absolute; color:#4cc9f0; font-size:22px; animation:floatHeart linear infinite;
+}
+@keyframes floatHeart{0%{transform:translateY(100vh);opacity:1;}100%{transform:translateY(-50px);opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- صفحة الدخول -->
+<div id="loginPage">
+    <div class="lantern l1"></div>
+    <div class="lantern l2"></div>
+    <div class="lantern l3"></div>
+
+    <div class="login-box">
+        <h1>🌙 Aya 🌙</h1>
+        <h2>ادخلي الباسورد</h2>
+        <input type="password" id="passwordInput" placeholder="اكتبي الباسورد">
+        <br>
+        <button onclick="checkPassword()">دخول</button>
+    </div>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="mainContent">
+    <h1>رمضان كريم يا آيه 🌙</h1>
+    <div id="ramadanDay"></div>
+    <div id="dailyDua"></div>
+    
+    <div>
+        <button id="dailyTip" onclick="showTip()">Yoka🤔 النصائح اليومية</button>
+        <button id="optionalQuestions" onclick="goToQuestionsPage()">إظهار الأسئلة الاختيارية</button>
+    </div>
+
+    <div class="messageBox">
+        <form action="https://formspree.io/f/xreaarev" method="POST" target="_blank">
+            <textarea name="message" id="userMessage" placeholder="اكتبي رسالة لمحمود يا أجمل يوكا " required></textarea>
+            <button class="sendMsg" type="submit">إرسال الرسالة</button>
+        </form>
+    </div>
+</div>
+
+<!-- موسيقى هادية -->
+<audio id="bgMusic" loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b7c3c6d6c.mp3?filename=soft-piano-ambient-110624.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function checkPassword(){
+    var pass = document.getElementById("passwordInput").value;
+    if(pass === "1531999"){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        startHearts();
+        showRamadanDay();
+        document.getElementById("bgMusic").play();
+    }else{ alert("الباسورد غلط"); }
+}
+
+function startHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💙";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.animationDuration=(4+Math.random()*4)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),8000);
+    },500);
+}
+
+// الأيام والدعاء
+let duas = [
+    "اللهم اجعل صيام آيه مقبولًا وقلوبنا خاشعة 🌙",
+    "اللهم ارزقها صحة ورضاك 💙",
+    "اللهم اجعل رمضان مليئًا بالفرح والسكينة",
+    "اللهم اكتب لها التوفيق في كل أعمالها",
+    "اللهم اجعل كل يوم لها بركة وسعادة"
+];
+
+function showRamadanDay(){
+    let day = 2; 
+    document.getElementById("ramadanDay").innerText = "اليوم: "+day+" رمضان";
+    document.getElementById("dailyDua").innerText = duas[(day-1)%duas.length];
+}
+
+// نصائح كوميدية يومية
+let tips = [
+    "لو عايزة الخروج اخر الليل متأكدي من الأكل 😂",
+    "الاكل بره احلى وأسرع 😆",
+    "متنساش تضحكي طول اليوم 😁",
+    "خلي نفسك إيجابية حتى في الواجبات 😂",
+    "لو تاخدي ساندويتش على الطريق خدي بالك من الزيت 🍔"
+];
+
+function showTip(){
+    let day = 2; 
+    document.getElementById("dailyTip").innerText = tips[(day-1)%tips.length];
+}
+
+function goToQuestionsPage(){
+    window.location.href = "questions.html";
+}
+</script>
+
+</body>
+</html>
